@@ -1,0 +1,39 @@
+{
+ "seed": 901017,
+ "adapter": "on",
+ "k_time_s_per_unit": 12.000000000000002,
+ "termination": "completed",
+ "sim_time_s": 1560.8,
+ "tcr": 1.0,
+ "success": true,
+ "hl_tcr": 1.0,
+ "makespan_s": 985.3000000001555,
+ "makespan_units": 82.10833333334628,
+ "pred_makespan_units": 73.6190185546875,
+ "makespan_ratio": 1.1153141531267838,
+ "finish_time_spearman": 0.9618727490996398,
+ "safety": {
+  "robot_robot_contacts": 0,
+  "near_misses": 10,
+  "wall_contacts": 1,
+  "min_robot_distance_m": 0.7704731506467828,
+  "min_wall_clearance_m": 0.32962363958358765,
+  "contact_step_fraction": 0.0
+ },
+ "headon_encounters": 0,
+ "headon_time_s": 0.0,
+ "wait_max_s": 14.500000000003297,
+ "wait_p95_s": 14.500000000003297,
+ "wait_events": 1,
+ "distance_travelled_m": 2786.1478931851952,
+ "adapter_stats": {
+  "enabled": true,
+  "direction_claims": 49,
+  "wait_events": 1,
+  "wait_total_s": 14.500000000003297,
+  "wait_max_s": 14.500000000003297,
+  "wait_p95_s": 14.500000000003297,
+  "wait_mean_s": 14.500000000003297,
+  "queue_overflow_steps": 0
+ }
+}
