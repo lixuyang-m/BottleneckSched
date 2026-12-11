@@ -1,8 +1,12 @@
 # Learning to Schedule Heterogeneous Assembly over Bottlenecked Topologies
 
-Code, trained policies, test instances and results for the AAAI 2027 paper
-*Learning to Schedule Heterogeneous Assembly over Bottlenecked Topologies:
-From Global Scheduling to Continuous Navigation*.
+**From Global Scheduling to Continuous Navigation** — AAAI 2027
+
+![Continuous execution of one schedule with and without the passage-contention adapter](media/adapter_on_off.gif)
+
+*One schedule of our learned scheduler (50 tasks, 15 robots of 5 species) executed in continuous space.
+With the passage-contention adapter (left) each single-lane passage carries one direction of travel at
+a time; without it (right) robots meet head-on inside passages (magenta) and the tasks finish 325 s later.*
 
 Heterogeneous robots form coalitions to serve assembly tasks on a topological
 map whose single-lane passages (bottlenecks) admit one direction of travel at a
@@ -27,6 +31,7 @@ figures/make_figures.py     training curves, MS distribution, computation time
 continuous/                 continuous execution: layouts, MPPI, passage adapter
 data/instances/             test (in-distribution) and OOD instance sets
 data/layouts/               physical layouts used for continuous execution
+media/                      animation shown above
 checkpoints/                trained policies: ours, attention_rl, wo_topo_dist; seeds 0-2
 results/                    all results reported in the paper
 ```
@@ -120,6 +125,16 @@ python continuous/aggregate.py
 ```
 
 `run_continuous.py` runs a single episode (`--method ours --instances 0`).
+The animation above is rendered from instance 10 (seed 901010):
+
+```bash
+python continuous/run_continuous.py --method ours --adapter on  --instances 10
+python continuous/run_continuous.py --method ours --adapter off --instances 10
+python continuous/render_comparison.py \
+    outputs/continuous/episodes/50_5x3_ours_adapteron/seed901010.json \
+    outputs/continuous/episodes/50_5x3_ours_adapteroff/seed901010.json --out media/adapter_on_off.gif
+```
+
 By default the episodes use the schedules of `results/continuous/schedules`;
 they reproduce the included episode results exactly.
 

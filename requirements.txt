@@ -8,3 +8,4 @@ scipy==1.15.3
 ortools==9.11.4210
 matplotlib==3.8.4
 tqdm
+Pillow

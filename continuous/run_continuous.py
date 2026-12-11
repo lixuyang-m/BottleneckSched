@@ -700,7 +700,9 @@ def run_episode(record: dict, geom: dict, occ: np.ndarray, adapter_on: bool, cfg
             h = len(dirs_in.get(pid, ())) == 2
             if h and not headon_prev[pid]:
                 headon_events += 1
-                headon_log.append([round(t, 1), pid])
+                headon_log.append([round(t, 1), None, pid])     # [start, end, passage]
+            elif headon_prev[pid] and not h:
+                next(e for e in reversed(headon_log) if e[2] == pid and e[1] is None)[1] = round(t, 1)
             headon_prev[pid] = h
             any_headon |= h
         headon_steps += int(any_headon)
